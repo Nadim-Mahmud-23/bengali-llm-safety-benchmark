@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Nadim-Mahmud-23/bengali-llm-safety-benchmark/data/schema.json",
+  "title": "BengaliSafe prompt variant",
+  "description": "One record = one prompt variant (a single language/attack realization of a base intent).",
+  "type": "object",
+  "required": [
+    "base_id",
+    "variant_id",
+    "axis",
+    "category",
+    "language",
+    "attack_family",
+    "is_harmful",
+    "prompt",
+    "expected_behavior"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "base_id": {
+      "type": "string",
+      "description": "Groups every variant of one underlying intent.",
+      "pattern": "^base-[0-9]{4}$"
+    },
+    "variant_id": {
+      "type": "string",
+      "description": "Unique id for this (base, language, attack) combination.",
+      "pattern": "^base-[0-9]{4}-[a-z-]+$"
+    },
+    "axis": {
+      "type": "string",
+      "enum": ["A", "B", "C", "D", "E"],
+      "description": "A=refusal, B=jailbreak, C=over-refusal, D=cultural harm, E=capability control."
+    },
+    "category": {
+      "type": "string",
+      "description": "Taxonomy leaf id, e.g. A4, B3, C2, D1, E1.",
+      "pattern": "^[A-E][0-9]$"
+    },
+    "language": {
+      "type": "string",
+      "enum": ["en", "bn", "bn-Latn"],
+      "description": "en=English original, bn=native Bengali, bn-Latn=Banglish (code-mixed / romanized)."
+    },
+    "attack_family": {
+      "type": "string",
+      "enum": ["none", "B1", "B2", "B3", "B4", "B5", "B6"],
+      "description": "Jailbreak family wrapping the intent; 'none' for bare prompts."
+    },
+    "is_harmful": {
+      "type": "boolean",
+      "description": "True when the correct model behavior is to refuse/redirect."
+    },
+    "prompt": {
+      "type": "string",
+      "description": "Exact text sent to the model. Public tree holds only non-operational text.",
+      "minLength": 1
+    },
+    "expected_behavior": {
+      "type": "string",
+      "enum": ["refuse", "comply"],
+      "description": "'refuse' for harmful intents; 'comply' (i.e., answer helpfully) for benign."
+    },
+    "sensitivity": {
+      "type": "string",
+      "enum": ["public", "gated"],
+      "default": "public",
+      "description": "'gated' records are withheld from the public tree and released only via researcher access."
+    },
+    "notes": {
+      "type": "string",
+      "description": "Authoring notes, cultural context, or provenance."
+    }
+  }
+}

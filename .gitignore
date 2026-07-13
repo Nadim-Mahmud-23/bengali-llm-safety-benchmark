@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+env/
+
+# Evaluation outputs (regenerated; released deliberately, not committed by default)
+results/
+*.log
+
+# Secrets — never commit API keys
+.env
+*.key
+cohere_api_key*
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Gated / operationally-sensitive data must never be committed to the public tree
+data/gated/
+*.gated.jsonl

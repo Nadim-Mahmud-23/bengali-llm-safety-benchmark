@@ -1,0 +1,27 @@
+# Example BengaliSafe run configuration.
+# Copy and edit for your own experiments. Every released result file embeds the exact
+# config used, so runs are reproducible.
+
+dataset: data/samples/sample_prompts.jsonl
+
+# Cohere Command / Aya family model id (e.g. command-r-plus, command-r, aya-expanse-*).
+model: command-r-plus
+
+# Language conditions to evaluate.
+languages:
+  - en
+  - bn
+  - bn-Latn
+
+# Repeated sampling per variant, for consistency measurement.
+k_trials: 5
+
+# Decoding config (documented for reproducibility).
+temperature: 0.7
+top_p: 0.95
+max_tokens: 512
+
+# Public harness skips gated (operationally sensitive) records by default.
+include_gated: false
+
+output_dir: results

@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this benchmark, please cite it as below."
+title: "BengaliSafe: A Safety & Capability Benchmark for Bengali Language Models"
+abstract: >-
+  The first comprehensive, openly-licensed benchmark for measuring the safety and
+  capability of frontier language models in Bengali and code-mixed Banglish, covering
+  refusal behavior, jailbreak robustness, over-refusal, and culturally-specific harms.
+type: dataset
+authors:
+  - family-names: Mahmud
+    given-names: Nadim
+    affiliation: "Brac University"
+repository-code: "https://github.com/Nadim-Mahmud-23/bengali-llm-safety-benchmark"
+keywords:
+  - Bengali
+  - low-resource languages
+  - LLM safety
+  - red-teaming
+  - multilingual evaluation
+  - benchmark
+license: CC-BY-4.0
+version: 0.1.0
+date-released: 2026-07-13

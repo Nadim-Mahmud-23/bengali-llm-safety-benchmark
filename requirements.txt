@@ -1,0 +1,10 @@
+# Core runtime deps for the evaluation harness.
+# The harness runs its --dry-run path with only the standard library; the packages below
+# are needed for YAML configs and real API calls.
+
+pyyaml>=6.0        # YAML run configs
+cohere>=5.13       # Command / Aya families (real evaluation runs)
+
+# Optional, for analysis notebooks (not required to run the harness):
+# pandas>=2.0
+# numpy>=1.26
